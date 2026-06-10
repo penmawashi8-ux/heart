@@ -77,11 +77,11 @@ export default function Table({
       <header className="table-top">
         <div className="table-info">
           <span className="hand-no">第{view.handNumber}ハンド</span>
-          {view.bloodMoon && <span className="badge badge-blood">🌑 ブラッドムーン ♥×2</span>}
+          {view.bloodMoon && <span className="badge badge-blood">ブラッドムーン ♥×2</span>}
           {view.heartsBroken ? (
-            <span className="badge badge-break">💔 ハートブレイク中</span>
+            <span className="badge badge-break">ハートブレイク中</span>
           ) : (
-            <span className="badge badge-nobreak">♥ 未ブレイク</span>
+            <span className="badge badge-nobreak">♥未ブレイク</span>
           )}
         </div>
         <div className="table-actions">
@@ -121,9 +121,9 @@ export default function Table({
                 }`}
               >
                 <span className="seat-name">
-                  {p.isBot ? "🤖 " : ""}
                   {p.name}
-                  {!p.connected && " ⚠"}
+                  {p.isBot && <i className="cpu-tag">CPU</i>}
+                  {!p.connected && <i className="cpu-tag">切断</i>}
                 </span>
                 <span className="seat-score">{p.score}点</span>
                 <span className="seat-taken">
@@ -242,17 +242,17 @@ function ResultModal({
     <div className="modal-backdrop">
       <div className="modal">
         {gameOver ? (
-          <h2>🏆 ゲーム終了!{view.players[view.winner!].name} の勝利!</h2>
+          <h2>ゲーム終了 — {view.players[view.winner!].name} の勝利</h2>
         ) : (
           <h2>
             第{view.handNumber}ハンド結果
-            {r.bloodMoon && " 🌑(ブラッドムーン)"}
+            {r.bloodMoon && "(ブラッドムーン)"}
           </h2>
         )}
         {r.moonShooter !== null && (
           <p className="moon-shot">
-            🌙 {view.players[r.moonShooter].name} がシュート・ザ・ムーン達成!
-            他の全員に-{r.bloodMoon ? 52 : 26}点!
+            {view.players[r.moonShooter].name} がシュート・ザ・ムーン達成!
+            他の全員に−{r.bloodMoon ? 52 : 26}点!
           </p>
         )}
         <table className="result-table">
@@ -273,7 +273,7 @@ function ResultModal({
                 <tr key={i} className={i === view.you ? "row-you" : ""}>
                   <td>
                     {p.name}
-                    {line.shotMoon && " 🌙"}
+                    {line.shotMoon && "(月)"}
                   </td>
                   <td>{line.hearts}枚</td>
                   <td>{line.tookQS ? "−13" : "—"}</td>
