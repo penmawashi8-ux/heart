@@ -211,11 +211,11 @@ function Home(props: {
   return (
     <div className="home">
       <div className="title-block">
-        <h1>
-          <span className="title-scarlet">スカーレット</span>
-          <span className="title-moon">ムーン</span>
-        </h1>
-        <p className="tagline">— 紅い月の夜、ハートは毒になる —</p>
+        <h1>スカーレットムーン</h1>
+        <p className="tagline">
+          紅い月の夜、ハートは毒になる
+          <span className="tagline-en">SCARLET MOON — TRICK TAKING GAME</span>
+        </p>
       </div>
 
       <label className="name-field">
@@ -229,37 +229,53 @@ function Home(props: {
       </label>
 
       <div className="menu">
-        <button className="btn btn-primary btn-lg" onClick={props.onQuick}>
-          🌐 フリーマッチ
-          <small>世界中の誰かとすぐ対戦</small>
+        <button className="menu-row" onClick={props.onQuick}>
+          <span className="menu-mark red">♥</span>
+          <span className="menu-text">
+            <strong>フリーマッチ</strong>
+            <small>あいている卓に自動参加して対人戦</small>
+          </span>
+          <span className="menu-arrow">›</span>
         </button>
-        <button className="btn btn-primary btn-lg" onClick={props.onCreate}>
-          🏠 部屋を作る
-          <small>コードを友達に教えて対戦</small>
+        <button className="menu-row" onClick={props.onCreate}>
+          <span className="menu-mark">♠</span>
+          <span className="menu-text">
+            <strong>部屋を作る</strong>
+            <small>合言葉コードを友達に教えて対戦</small>
+          </span>
+          <span className="menu-arrow">›</span>
         </button>
-        <div className="join-row">
+        <div className="menu-row menu-join">
+          <span className="menu-mark red">♦</span>
+          <span className="menu-text">
+            <strong>コードで参加</strong>
+          </span>
           <input
             value={props.joinCode}
-            placeholder="部屋コード"
+            placeholder="ABC123"
             maxLength={6}
             onChange={(e) => props.setJoinCode(e.target.value.toUpperCase())}
           />
-          <button className="btn btn-primary" onClick={props.onJoin}>
+          <button className="btn btn-primary btn-sm" onClick={props.onJoin}>
             参加
           </button>
         </div>
-        <button className="btn btn-secondary btn-lg" onClick={props.onCpu}>
-          🤖 CPU対戦
-          <small>ひとりでオフライン練習</small>
+        <button className="menu-row" onClick={props.onCpu}>
+          <span className="menu-mark">♣</span>
+          <span className="menu-text">
+            <strong>ひとりで遊ぶ</strong>
+            <small>CPU三人を相手にオフライン練習</small>
+          </span>
+          <span className="menu-arrow">›</span>
         </button>
       </div>
 
       <div className="home-links">
         <button className="btn btn-ghost" onClick={props.onRules}>
-          📖 ルール
+          ルール
         </button>
         <button className="btn btn-ghost" onClick={() => setShowOptions((v) => !v)}>
-          ⚙ ゲーム設定
+          ゲーム設定
         </button>
       </div>
 
@@ -303,7 +319,7 @@ function Home(props: {
               checked={options.bloodMoon}
               onChange={() => toggle("bloodMoon")}
             />
-            <span>🌑 ブラッドムーン(3ハンドごとに♥減点2倍)</span>
+            <span>ブラッドムーン(3ハンドごとに♥減点2倍)</span>
           </label>
           <label className="opt-row opt-original">
             <input
@@ -311,7 +327,7 @@ function Home(props: {
               checked={options.luckySeven}
               onChange={() => toggle("luckySeven")}
             />
-            <span>🍀 ラッキーセブン(♥7は+7点)</span>
+            <span>ラッキーセブン(♥7は+7点)</span>
           </label>
           <label className="opt-row opt-original">
             <input
@@ -319,7 +335,7 @@ function Home(props: {
               checked={options.jackBonus}
               onChange={() => toggle("jackBonus")}
             />
-            <span>💎 ダイヤのJボーナス(♦Jで+10点)</span>
+            <span>ダイヤのJボーナス(♦Jで+10点)</span>
           </label>
         </div>
       )}
@@ -355,7 +371,7 @@ function Lobby(props: {
 
   return (
     <div className="lobby">
-      <h2>{lobby.isFree ? "🌐 フリーマッチ待機中" : "🏠 対戦ルーム"}</h2>
+      <h2>{lobby.isFree ? "フリーマッチ待機中" : "対戦ルーム"}</h2>
       {lobby.code && (
         <div className="room-code" onClick={copyCode} title="クリックでコピー">
           <span>部屋コード</span>
@@ -375,9 +391,8 @@ function Lobby(props: {
           <li key={i} className={p ? "" : "empty-seat"}>
             {p ? (
               <>
-                <span>
-                  {p.isBot ? "🤖" : "🧑"} {p.name}
-                </span>
+                <span>{p.name}</span>
+                {p.isBot && <span className="cpu-tag">CPU</span>}
                 {p.isHost && <span className="host-tag">ホスト</span>}
               </>
             ) : (
@@ -389,9 +404,9 @@ function Lobby(props: {
       <div className="lobby-options muted">
         <span>終了点: -{lobby.options.endScore}</span>
         <span>{lobby.options.passing ? "交換あり" : "交換なし"}</span>
-        {lobby.options.bloodMoon && <span>🌑ブラッドムーン</span>}
-        {lobby.options.luckySeven && <span>🍀ラッキーセブン</span>}
-        {lobby.options.jackBonus && <span>💎♦Jボーナス</span>}
+        {lobby.options.bloodMoon && <span>ブラッドムーン</span>}
+        {lobby.options.luckySeven && <span>ラッキーセブン</span>}
+        {lobby.options.jackBonus && <span>♦Jボーナス</span>}
       </div>
       <div className="lobby-actions">
         {isHost && (
@@ -420,7 +435,7 @@ function RulesModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal rules-modal" onClick={(e) => e.stopPropagation()}>
-        <h2>📖 スカーレットムーンのルール</h2>
+        <h2>スカーレットムーンのルール</h2>
         <h3>基本(ハーツ系トリックテイキング)</h3>
         <ul>
           <li>4人対戦。52枚のカードを13枚ずつ配ります。</li>
@@ -440,23 +455,23 @@ function RulesModal({ onClose }: { onClose: () => void }) {
           </li>
           <li>誰かが終了点(初期設定 −100点)に達したらゲーム終了。最も点数が高い人の勝ち。</li>
         </ul>
-        <h3>🌟 オリジナルルール</h3>
+        <h3>オリジナルルール</h3>
         <ul>
           <li>
-            🌑 <strong>ブラッドムーン</strong>:3の倍数のハンドは紅い月が昇り、♥の減点が2倍(−2点)。シュート・ザ・ムーンも−52点に!
+            <strong>ブラッドムーン</strong>:3の倍数のハンドは紅い月が昇り、♥の減点が2倍(−2点)。シュート・ザ・ムーンも−52点に!
           </li>
           <li>
-            🍀 <strong>ラッキーセブン</strong>:♥7 だけは毒ではなく祝福。取ると <strong>+7点</strong>。
+            <strong>ラッキーセブン</strong>:♥7 だけは毒ではなく祝福。取ると <strong>+7点</strong>。
           </li>
           <li>
-            💎 <strong>ダイヤのJボーナス</strong>(設定でON):♦J を取ると <strong>+10点</strong>。
+            <strong>ダイヤのJボーナス</strong>(設定でON):♦J を取ると <strong>+10点</strong>。
           </li>
         </ul>
         <h3>オンライン対戦</h3>
         <ul>
-          <li>🏠 部屋を作る:6桁コードを友達に教えて対戦。</li>
-          <li>🌐 フリーマッチ:空いている部屋に自動参加。2人以上集まると自動開始。</li>
-          <li>🤖 足りない席はCPUが補充。途中切断してもCPUが引き継ぎます。</li>
+          <li>部屋を作る:6桁コードを友達に教えて対戦。</li>
+          <li>フリーマッチ:空いている部屋に自動参加。2人以上集まると自動開始。</li>
+          <li>足りない席はCPUが補充。途中切断してもCPUが引き継ぎます。</li>
         </ul>
         <button className="btn btn-primary" onClick={onClose}>
           閉じる
