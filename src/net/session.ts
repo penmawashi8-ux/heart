@@ -11,6 +11,7 @@ import {
   makeRoomCode,
   roomPeerId,
 } from "./protocol";
+import { safeName } from "./ngName";
 
 export const BOT_NAMES = ["ルナ", "アカツキ", "ヨゾラ", "ミカヅキ"];
 const FREE_COUNTDOWN = 20;
@@ -164,10 +165,12 @@ export class HostSession implements Session {
             return;
           }
         }
-        let name = (msg.name || "プレイヤー").slice(0, 12);
+        // 相手の端末から届く名前は、こちらで作り直す。
+        // 画面の検査は相手側にあるので、改造されていれば素通りしてしまう
+        let name = safeName(String(msg.name || "").slice(0, 12));
         const names = [this.name, ...this.guests.map((g) => g.name)];
         let n = 2;
-        while (names.includes(name)) name = `${msg.name.slice(0, 10)}${n++}`;
+        while (names.includes(name)) name = `${safeName(String(msg.name || "")).slice(0, 10)}${n++}`;
         this.guests.push({ conn, name });
         this.cb.onNotice(`${name} さんが参加しました`);
         this.broadcastLobby();

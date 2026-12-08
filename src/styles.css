@@ -917,3 +917,12 @@ button.menu-row:hover {
     margin-left: calc(var(--card-w) * -0.55);
   }
 }
+
+/* 使えない名前を入れたときの注意書き */
+.name-field .name-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #c0392f;
+}

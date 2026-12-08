@@ -10,6 +10,7 @@ import {
   quickMatch,
 } from "./net/session";
 import Table from "./ui/Table";
+import { nameError, safeName } from "./net/ngName";
 
 type Screen =
   | { s: "home" }
@@ -83,7 +84,9 @@ export default function App() {
     onNotice: (m) => cbRef.current.onNotice(m),
   };
 
-  const playerName = name.trim() || "プレイヤー";
+  // 下ネタの名前は同じ卓の人の画面に出るので、入力の時点で止める
+  const nameNg = nameError(name);
+  const playerName = safeName(name);
 
   const startCpuGame = () => {
     sessionRef.current?.destroy();
@@ -137,6 +140,7 @@ export default function App() {
         <Home
           name={name}
           setName={setName}
+          nameNg={nameNg}
           options={options}
           setOptions={setOptions}
           joinCode={joinCode}
@@ -192,6 +196,7 @@ export default function App() {
 function Home(props: {
   name: string;
   setName: (v: string) => void;
+  nameNg: string | null;
   options: GameOptions;
   setOptions: (v: GameOptions) => void;
   joinCode: string;
@@ -226,6 +231,7 @@ function Home(props: {
           placeholder="名前を入力"
           onChange={(e) => props.setName(e.target.value)}
         />
+        {props.nameNg && <span className="name-error">{props.nameNg}</span>}
       </label>
 
       <div className="menu">
