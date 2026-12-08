@@ -285,6 +285,11 @@ function Home(props: {
         </button>
       </div>
 
+      {/* ボドゲ広場へ。記事の中（iframe）で開かれていても親ごと移動させたいので _top */}
+      <a className="hub-link" href="https://boardgamecat.com" target="_top">
+        ← ボドゲ広場へもどる
+      </a>
+
       {showOptions && (
         <div className="options-panel">
           <p className="muted">※ 自分がホスト/CPU対戦のときに適用されます</p>
